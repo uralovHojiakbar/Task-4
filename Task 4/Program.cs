@@ -24,6 +24,8 @@ namespace Task_4
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
+            var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+            builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
 
             app.MapControllers();
